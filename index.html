@@ -261,6 +261,7 @@ h3{font-size:20px;line-height:1.45;font-weight:800}
 .mod p{font-size:13.5px;line-height:25px;color:var(--muted)}
 .mod.big{grid-column:span 3;display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:center;padding:28px}
 .mod.big h4{font-size:21px}
+.mod-row2{grid-column:span 3;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 
 /* mobile section */
 .mobile-sec{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
@@ -358,6 +359,7 @@ footer a:hover{color:#fff}
   .ai-grid{gap:28px}
   .mod-grid{grid-template-columns:repeat(2,1fr)}
   .mod.big{grid-column:span 2;grid-template-columns:1fr}
+  .mod-row2{grid-column:span 2}
   .flow{grid-template-columns:repeat(2,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .integrations{grid-template-columns:1fr}
@@ -373,6 +375,7 @@ footer a:hover{color:#fff}
   .stat span{font-size:11.5px}
   .mod-grid,.flow{grid-template-columns:1fr}
   .mod.big{grid-column:span 1}
+  .mod-row2{grid-column:span 1;grid-template-columns:1fr}
   .phones{gap:10px}
   .phone{width:47%;max-width:190px}
   .phone.offset{transform:translateY(16px)}
@@ -404,6 +407,11 @@ footer a:hover{color:#fff}
 .price ul li{display:flex;gap:8px;line-height:22px}
 .price ul li svg{width:16px;height:16px;stroke:var(--green);flex:0 0 auto;margin-top:3px}
 .price .btn{margin-top:auto;width:100%}
+.price-extra{margin-top:20px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px 26px;box-shadow:var(--shadow)}
+.price-extra b{display:block;font-size:14px;font-weight:800;color:var(--indigo);margin-bottom:10px}
+.price-extra ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:13.5px;color:#334155}
+.price-extra ul li{display:flex;gap:9px;line-height:24px}
+.price-extra ul li svg{width:16px;height:16px;stroke:var(--green);flex:0 0 auto;margin-top:4px}
 .price-note{margin-top:20px;background:var(--indigo);color:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-lg)}
 .price-note b{display:block;font-size:16px;font-weight:800;margin-bottom:4px}
 .price-note span{font-size:13.5px;color:#d5d9ec}
@@ -913,6 +921,19 @@ footer a:hover{color:#fff}
         <p>طلب صرف، خصم على دورة، أو إجازة مدرب — يوصل لصاحب الصلاحية ويتسجل بالقرار.</p>
       </div>
 
+      <div class="mod-row2">
+        <div class="mod">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></span>
+          <h4>مستحقات المدربين أوتوماتيك</h4>
+          <p>الحضور بيتحوّل على طول لشيت حساب للمدرب — بالساعة أو بالسيشن — ويتصدّر Excel أو CSV آخر الشهر.</p>
+        </div>
+        <div class="mod">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20.5 14v3M14 20.5h2.5M20 20.5h1"/></svg></span>
+          <h4>ثلاث طرق حضور</h4>
+          <p>كود QR، أو كود قصير من ٦ أرقام، أو تسجيل بالموقع الجغرافي للمدربين اللي بيدرسوا في مواقع خارجية.</p>
+        </div>
+      </div>
+
       <div class="mod big">
         <div>
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
@@ -1056,6 +1077,14 @@ footer a:hover{color:#fff}
         </ul>
         <a class="btn btn-soft" href="#contact">كلّمنا</a>
       </div>
+    </div>
+
+    <div class="price-extra">
+      <b>وكمان في النظام:</b>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>مستحقات المدربين أوتوماتيك: الحضور يتحوّل لشيت حساب بالساعة أو بالسيشن، ويتصدّر Excel أو CSV آخر الشهر.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>ثلاث طرق حضور: كود QR، وكود قصير من ٦ أرقام، وتسجيل بالموقع الجغرافي للمدربين في المواقع الخارجية.</span></li>
+      </ul>
     </div>
 
     <div class="price-note">
