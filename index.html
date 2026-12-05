@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بي سمارت — نظام إدارة الأكاديميات ومراكز التدريب</title>
+<meta name="description" content="بي سمارت: نظام واحد لإدارة أكاديمية التدريب — حضور بالـ QR لكل فرع، مدرب يدير مجموعته، ولي الأمر يتابع ابنه، وتذكيرات وعروض أسعار تتولد تلقائيًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#4a5389; --indigo-dark:#444f7a; --indigo-light:#eaecf4;
+  --green:#10b981; --ink:#0f172a; --muted:#64748b; --bg:#f8fafc;
+  --card:#ffffff; --border:#e2e8f0;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+  --shadow-lg:0 20px 50px rgba(74,83,137,.18);
+  --radius:16px; --radius-sm:10px;
+  --ai-1:#363f5e; --ai-2:#232a40;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px; line-height:24px; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sec{padding:84px 0}
+.sec-tight{padding:56px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--indigo-light);color:var(--indigo);
+  font-size:13px;font-weight:700;padding:7px 16px;border-radius:999px;
+}
+h1{font-size:clamp(32px,4.3vw,54px);line-height:1.22;font-weight:800;letter-spacing:-.5px}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.35;font-weight:800;letter-spacing:-.3px}
+h3{font-size:20px;line-height:1.45;font-weight:800}
+.lead{font-size:17px;line-height:32px;color:var(--muted)}
+.center{text-align:center}
+.sec-head{max-width:760px;margin:0 auto 44px}
+.sec-head .lead{margin-top:14px}
+.sec-head .eyebrow{margin-bottom:16px}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:inherit;font-size:15px;font-weight:700;line-height:1;
+  padding:15px 24px;border-radius:var(--radius-sm);border:1px solid transparent;
+  cursor:pointer;transition:.18s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(74,83,137,.24)}
+.btn-primary:hover{background:var(--indigo-dark);transform:translateY(-1px)}
+.btn-soft{background:var(--indigo-light);color:var(--indigo)}
+.btn-soft:hover{background:#dfe3ef}
+.btn-outline{background:#fff;color:var(--indigo);border:1px solid var(--indigo)}
+.btn-outline:hover{background:#f4f5fa}
+.btn-sm{padding:11px 18px;font-size:14px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.header-in{display:flex;align-items:center;gap:26px;height:74px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;color:var(--ink)}
+.brand .mark{
+  width:38px;height:38px;border-radius:11px;background:var(--indigo);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 18px rgba(74,83,137,.28);
+}
+.brand .mark svg{width:20px;height:20px}
+.brand small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.6px;line-height:1}
+.nav{display:flex;align-items:center;gap:24px;margin-inline-start:auto;font-size:15px;font-weight:600;color:#334155}
+.nav a:hover{color:var(--indigo)}
+.header-actions{display:flex;align-items:center;gap:10px;margin-inline-start:14px}
+.burger{display:none;background:none;border:1px solid var(--border);border-radius:10px;padding:8px;cursor:pointer}
+.burger svg{width:22px;height:22px;stroke:var(--ink)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px;background:
+  radial-gradient(900px 420px at 82% 8%, #eef0f8 0%, rgba(248,250,252,0) 62%),
+  linear-gradient(180deg,#f8fafc 0%,#f4f6fb 100%);}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1 .accent{color:var(--indigo)}
+.hero .lead{margin-top:20px;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-actions .btn{flex:0 0 auto}
+.hero-note{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.hero-note svg{width:16px;height:16px;stroke:var(--green);flex:0 0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;max-width:640px}
+.stat{text-align:center}
+.stat b{display:block;font-size:30px;font-weight:900;color:var(--indigo);line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* device mockup */
+.device{position:relative}
+.device-frame{
+  background:#111827;border-radius:22px;padding:14px 14px 20px;
+  box-shadow:var(--shadow-lg);transform:rotate(-1.2deg);
+}
+.device-screen{background:#f1f3f9;border-radius:12px;overflow:hidden;position:relative}
+.float-card{
+  position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);
+  border:1px solid #eef1f6;padding:12px 14px;display:flex;gap:10px;align-items:center;
+  font-size:13px;font-weight:700;z-index:3;
+}
+.float-card .fi{
+  width:34px;height:34px;border-radius:10px;background:var(--indigo-light);
+  display:grid;place-items:center;flex:0 0 auto;color:var(--indigo);
+}
+.float-card .fi svg{width:18px;height:18px}
+.mod .ic svg,.ai-card .ic svg,.contact-item .ic svg{stroke:currentColor;fill:none}
+.float-card small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.5}
+.fc-qr{top:8%;left:-26px;animation:floaty 7s ease-in-out infinite}
+.fc-quote{bottom:26%;left:-34px;animation:floaty 9s ease-in-out infinite .8s}
+.fc-parent{bottom:-16px;right:-12px;animation:floaty 8s ease-in-out infinite .4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* app mockup shared */
+.app{background:#f5f6fa;font-size:11px;color:#334155;display:flex;min-height:100%}
+.app-side{
+  width:112px;background:#3d4570;color:#c9cfe6;padding:12px 10px;flex:0 0 auto;
+}
+.app-side .logo{display:flex;align-items:center;gap:6px;font-weight:800;color:#fff;font-size:12px;margin-bottom:14px}
+.app-side .logo i{width:16px;height:16px;border-radius:5px;background:#6f79ad;display:block}
+.app-side ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.app-side li{padding:6px 8px;border-radius:7px;font-size:10.5px;display:flex;align-items:center;gap:6px;opacity:.82}
+.app-side li.on{background:rgba(255,255,255,.14);color:#fff;opacity:1}
+.app-side li b{width:8px;height:8px;border-radius:3px;background:#8b95c9;display:block}
+.app-main{flex:1;padding:12px;min-width:0}
+.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.app-top strong{font-size:12px;color:#1e293b}
+.app-top .chip{background:#fff;border:1px solid #e5e8f0;border-radius:999px;padding:4px 10px;font-size:9.5px;color:#64748b}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border-radius:10px;padding:9px 10px;border:1px solid #edf0f6}
+.kpi span{display:block;font-size:9px;color:#7c8798;margin-bottom:3px}
+.kpi b{font-size:14px;color:#1e293b}
+.kpi b i{font-size:9px;font-style:normal;color:#10b981;margin-inline-start:3px}
+.panel{background:#fff;border:1px solid #edf0f6;border-radius:10px;padding:10px}
+.panel h5{margin:0 0 8px;font-size:10.5px;color:#1e293b;font-weight:800;display:flex;justify-content:space-between}
+.panel h5 em{font-style:normal;color:#94a3b8;font-weight:600;font-size:9px}
+.bars{display:flex;align-items:flex-end;gap:9px;height:82px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:#c7cdea;display:block}
+.bars i:nth-child(3n){background:#4a5389}
+.bars i:nth-child(4n){background:#10b981;opacity:.75}
+.tbl{margin-top:10px;background:#fff;border:1px solid #edf0f6;border-radius:10px;overflow:hidden}
+.tbl .tr{display:grid;grid-template-columns:1.5fr 1fr .8fr .8fr;gap:6px;padding:7px 10px;font-size:9.5px;border-bottom:1px solid #f1f3f8;align-items:center}
+.tbl .tr:last-child{border-bottom:0}
+.tbl .th{background:#fafbfe;color:#8894a6;font-weight:700}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:9px;font-weight:700}
+.pill.ok{background:#e7f8f1;color:#0b7d5c}
+.pill.warn{background:#fef3e2;color:#a86a10}
+.pill.info{background:#eceffa;color:#4a5389}
+.avatar{width:18px;height:18px;border-radius:50%;background:#dfe4f5;display:inline-grid;place-items:center;font-size:8px;color:#4a5389;font-weight:800}
+/* tabs */
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 34px}
+.tab{
+  font-family:inherit;font-size:15px;font-weight:700;color:#475569;background:#fff;
+  border:1px solid var(--border);border-radius:999px;padding:12px 22px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:.18s;
+}
+.tab .num{font-size:12px;color:#94a3b8}
+.tab.on{background:var(--indigo);color:#fff;border-color:var(--indigo);box-shadow:0 10px 24px rgba(74,83,137,.24)}
+.tab.on .num{color:#cfd4ea}
+.panel-body{display:none}
+.panel-body.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sector-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.browser{
+  background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);background:#fbfcfe}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#dfe3ee;display:block}
+.url{flex:1;background:#f1f3f8;border-radius:999px;padding:5px 12px;font-size:11px;color:#8894a6;text-align:left;direction:ltr}
+.sector-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.sector-card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.sector-card h3 .si{width:38px;height:38px;border-radius:10px;background:var(--indigo-light);color:var(--indigo);display:grid;place-items:center;flex:0 0 auto}
+.sector-card h3 .si svg{width:20px;height:20px}
+.sector-card p{color:var(--muted);font-size:14.5px;line-height:27px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip-t{display:inline-flex;align-items:center;gap:6px;background:#f4f6fb;border:1px solid #e6e9f2;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:600;color:#475569}
+.chip-t svg{width:14px;height:14px;stroke:var(--indigo)}
+.strengths{margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.strengths h4{font-size:15px;font-weight:800;margin-bottom:14px}
+.strengths ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.strengths li{display:flex;gap:10px;font-size:14px;line-height:24px;color:#334155}
+.strengths li svg{width:19px;height:19px;flex:0 0 auto;margin-top:2px;stroke:var(--green)}
+.mini-apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.mini-apps span{font-size:11.5px;color:#64748b;border:1px solid var(--border);border-radius:999px;padding:5px 11px}
+
+/* dark AI */
+.ai{background:linear-gradient(160deg,#363f5e 0%,#232a40 100%);color:#fff;position:relative;overflow:hidden}
+.ai:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(2px 2px at 12% 18%,rgba(255,255,255,.55),transparent),
+  radial-gradient(2px 2px at 78% 12%,rgba(255,255,255,.4),transparent),
+  radial-gradient(1.6px 1.6px at 42% 62%,rgba(255,255,255,.35),transparent),
+  radial-gradient(1.6px 1.6px at 88% 74%,rgba(255,255,255,.3),transparent),
+  radial-gradient(1.4px 1.4px at 24% 84%,rgba(255,255,255,.28),transparent);opacity:.9;pointer-events:none}
+.ai .wrap{position:relative;z-index:1}
+.ai h2{color:#fff}
+.ai .lead{color:#c3c9e0}
+.ai .eyebrow{background:rgba(255,255,255,.1);color:#dfe3f3}
+.ai-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:center}
+.ai-cards{display:grid;gap:12px}
+.ai-card{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;
+}
+.ai-card .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.09);display:grid;place-items:center;flex:0 0 auto}
+.ai-card .ic svg{width:17px;height:17px;stroke:#dbe0f2}
+.ai-card h4{font-size:15px;font-weight:800;margin-bottom:5px}
+.ai-card p{font-size:13px;line-height:24px;color:#b7bdd6}
+.laptop{position:relative}
+.laptop-screen{background:#0f1424;border-radius:14px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.laptop-base{height:12px;background:linear-gradient(180deg,#c9ced8,#98a0ae);border-radius:0 0 12px 12px;margin:0 -14px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.integrations{
+  margin-top:40px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:center;
+}
+.integrations h3{font-size:19px;margin-bottom:8px}
+.integrations p{font-size:14px;line-height:26px;color:#b7bdd6}
+.badge-soft{display:inline-block;background:rgba(16,185,129,.16);color:#6ee7b7;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.ai-logos{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.ai-logos span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-size:12.5px;color:#e2e6f5;font-weight:600}
+
+/* branches */
+.branch-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-pad{padding:24px}
+.branch-row{display:grid;grid-template-columns:1.4fr repeat(3,.7fr) .9fr;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #f1f3f8;font-size:13.5px}
+.branch-row:last-child{border-bottom:0}
+.branch-row.head{font-size:12px;color:#94a3b8;font-weight:700;padding-top:0}
+.branch-name{display:flex;align-items:center;gap:9px;font-weight:700;color:#1e293b}
+.branch-name i{width:8px;height:8px;border-radius:3px;display:block}
+.bar-mini{height:6px;border-radius:99px;background:#eef1f7;overflow:hidden}
+.bar-mini span{display:block;height:100%;border-radius:99px;background:var(--indigo)}
+.day{display:grid;gap:9px}
+.day-row{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;font-size:12px;color:#94a3b8}
+.slot{background:#f4f6fb;border:1px solid #e8ebf3;border-radius:9px;padding:9px 12px;font-size:12.5px;color:#334155;display:flex;justify-content:space-between;gap:8px}
+.slot b{font-weight:800;color:#1e293b}
+.slot.hl{background:#eef1fb;border-color:#d8ddf0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.flow-step{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow);position:relative}
+.flow-num{width:34px;height:34px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:14px}
+.flow-step h4{font-size:16px;font-weight:800;margin-bottom:7px}
+.flow-step p{font-size:13.5px;line-height:25px;color:var(--muted)}
+
+/* modules */
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mod{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.18s}
+.mod:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.mod .ic{width:42px;height:42px;border-radius:11px;background:var(--indigo-light);color:var(--indigo);display:grid;place-items:center;margin-bottom:14px}
+.mod .ic svg{width:21px;height:21px}
+.mod h4{font-size:17px;font-weight:800;margin-bottom:6px}
+.mod p{font-size:13.5px;line-height:25px;color:var(--muted)}
+.mod.big{grid-column:span 3;display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:center;padding:28px}
+.mod.big h4{font-size:21px}
+
+/* mobile section */
+.mobile-sec{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.mobile-sec:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.05);top:-160px;left:-120px}
+.mobile-sec:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.04);bottom:-140px;right:-60px}
+.mobile-sec .wrap{position:relative;z-index:1}
+.mobile-grid{display:grid;grid-template-columns:1fr .95fr;gap:40px;align-items:center}
+.mobile-sec h2{color:#fff}
+.mobile-sec .lead{color:#d5d9ec}
+.mtabs{display:flex;gap:8px;background:rgba(255,255,255,.1);padding:5px;border-radius:999px;width:max-content;margin-bottom:22px}
+.mtab{background:none;border:0;color:#d5d9ec;font-family:inherit;font-size:14px;font-weight:700;padding:9px 20px;border-radius:999px;cursor:pointer}
+.mtab.on{background:#fff;color:var(--indigo)}
+.glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.glass h4{font-size:15px;margin-bottom:5px}
+.glass p{font-size:13.5px;line-height:25px;color:#d9ddef}
+.phones{display:flex;gap:18px;justify-content:center;align-items:flex-end;padding-bottom:26px}
+.phone{width:214px;background:#0f1424;border-radius:30px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.phone.offset{transform:translateY(26px)}
+.phone-screen{background:#f6f7fb;border-radius:24px;overflow:hidden;min-height:420px;position:relative;padding-bottom:26px}
+.p-top{background:var(--indigo);color:#fff;padding:16px 14px 20px}
+.p-top span{font-size:10px;opacity:.8;display:block}
+.p-top b{font-size:14px;display:block;margin-top:2px}
+.p-body{padding:12px;display:grid;gap:8px}
+.p-card{background:#fff;border-radius:10px;padding:9px 10px;border:1px solid #eceff6;font-size:10px;color:#475569;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.p-card b{font-size:11px;color:#1e293b;display:block}
+.p-big{background:#fff;border-radius:12px;padding:12px;border:1px solid #eceff6;text-align:center}
+.p-big b{display:block;font-size:22px;color:var(--indigo);font-weight:900}
+.p-big span{font-size:9.5px;color:#94a3b8}
+.p-tab{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eceff6;display:flex;justify-content:space-around;padding:9px 0}
+.p-tab i{width:22px;height:4px;border-radius:2px;background:#dfe3ee;display:block}
+.p-tab i.on{background:var(--indigo)}
+
+/* faq */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 22px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:20px;color:var(--indigo);font-weight:800;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq p{margin-top:12px;font-size:14.5px;line-height:27px;color:var(--muted)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.form-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#334155}
+.field input,.field select,.field textarea{
+  width:100%;font-family:inherit;font-size:14px;padding:12px 14px;border:1px solid var(--border);
+  border-radius:10px;background:#fbfcfe;color:var(--ink);outline:none;transition:.15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--indigo);background:#fff;box-shadow:0 0 0 3px rgba(74,83,137,.1)}
+.field textarea{min-height:96px;resize:vertical}
+.form-note{font-size:12px;color:var(--muted);margin-top:10px}
+.contact-side{display:grid;gap:14px}
+.contact-item{display:flex;gap:14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.contact-item .ic{width:40px;height:40px;border-radius:11px;background:var(--indigo-light);color:var(--indigo);display:grid;place-items:center;flex:0 0 auto}
+.contact-item .ic svg{width:20px;height:20px}
+.contact-item b{display:block;font-size:14.5px;margin-bottom:3px}
+.contact-item span{font-size:13px;color:var(--muted);line-height:24px}
+
+/* articles */
+.articles{position:relative}
+.art-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.art-track::-webkit-scrollbar{display:none}
+.art{scroll-snap-align:start;background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.art-img{height:150px;background:linear-gradient(135deg,#eaecf4,#d6dbec);position:relative;display:grid;place-items:center}
+.art-img svg{width:44px;height:44px;stroke:#8b93bd}
+.art-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.art-body .tag{font-size:11.5px;font-weight:700;color:var(--indigo);background:var(--indigo-light);border-radius:999px;padding:4px 11px;width:max-content}
+.art-body h4{font-size:16px;font-weight:800;line-height:1.5}
+.art-body p{font-size:13px;line-height:24px;color:var(--muted);flex:1}
+.art-body a{font-size:13px;font-weight:700;color:var(--indigo)}
+.art-nav{display:flex;gap:8px;justify-content:flex-start;margin-top:18px}
+.art-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;color:var(--indigo);font-size:16px}
+
+/* footer */
+footer{background:#1b2136;color:#aeb5cc;padding:56px 0 26px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:34px}
+footer .brand{color:#fff;margin-bottom:14px}
+footer .brand small{color:#8892ad}
+footer p{line-height:26px;font-size:13.5px}
+footer h5{color:#fff;font-size:14px;font-weight:800;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:13.5px}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:#8892ad;flex-wrap:wrap}
+
+@media (max-width:1020px){
+  .hero-grid,.ai-grid,.sector-grid,.branch-grid,.mobile-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-grid{gap:40px}
+  .ai-grid{gap:28px}
+  .mod-grid{grid-template-columns:repeat(2,1fr)}
+  .mod.big{grid-column:span 2;grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .integrations{grid-template-columns:1fr}
+  .nav{display:none}
+  .burger{display:block}
+  .header-actions .btn-soft{display:none}
+}
+@media (max-width:760px){
+  .sec{padding:56px 0}
+  .hero{padding:32px 0 28px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px}
+  .stat b{font-size:22px}
+  .stat span{font-size:11.5px}
+  .mod-grid,.flow{grid-template-columns:1fr}
+  .mod.big{grid-column:span 1}
+  .phones{gap:10px}
+  .phone{width:47%;max-width:190px}
+  .phone.offset{transform:translateY(16px)}
+  .phone-screen{min-height:360px}
+  .app-side{display:none}
+  .fc-qr{top:0;left:-4px;transform:scale(.92)}
+  .phones{padding-bottom:34px}
+  .fc-qr{left:-6px;top:2%}
+  .fc-quote{display:none}
+  .fc-parent{right:-4px;bottom:-10px}
+  .device-frame{transform:none}
+  .header-actions .btn{padding:11px 14px;font-size:13px}
+  .branch-row{grid-template-columns:1.7fr .75fr .75fr .95fr;font-size:12px;gap:6px}
+  .branch-row.head span:nth-child(2),.branch-row.head span:nth-child(3){font-size:10.5px}
+  .branch-row .hide-s{display:none}
+  .foot-grid{grid-template-columns:1fr}
+}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:stretch}
+.price{background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.price.pop{border:2px solid var(--indigo);box-shadow:var(--shadow-lg)}
+.price .tag{position:absolute;top:-13px;right:22px;background:var(--indigo);color:#fff;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:999px}
+.price h4{font-size:16px;font-weight:800}
+.price .amt{font-size:32px;font-weight:900;color:var(--ink);line-height:1.3;margin-top:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price .amt small{font-size:13px;font-weight:700;color:var(--muted)}
+.price .per{font-size:12.5px;color:var(--muted);margin-top:2px}
+.price ul{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:9px;font-size:13px;color:#334155}
+.price ul li{display:flex;gap:8px;line-height:22px}
+.price ul li svg{width:16px;height:16px;stroke:var(--green);flex:0 0 auto;margin-top:3px}
+.price .btn{margin-top:auto;width:100%}
+.price-note{margin-top:20px;background:var(--indigo);color:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-lg)}
+.price-note b{display:block;font-size:16px;font-weight:800;margin-bottom:4px}
+.price-note span{font-size:13.5px;color:#d5d9ec}
+.price-note .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.pay-strip{margin-top:20px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.pay-tiles{display:flex;flex-wrap:wrap;gap:10px}
+.pay-tile{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;color:#334155;background:#fbfcfe}
+.pay-tile i{width:28px;height:28px;border-radius:8px;background:var(--indigo-light);color:var(--indigo);display:grid;place-items:center;font-size:10.5px;font-weight:800;font-style:normal}
+@media (max-width:1020px){.price-grid{grid-template-columns:repeat(2,1fr)}.pay-strip{grid-template-columns:1fr}}
+@media (max-width:760px){.price-grid{grid-template-columns:1fr}.price .amt{font-size:28px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg>
+      </span>
+      <span>بي سمارت<small>B SMART · ACADEMY OS</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#sectors">القطاعات</a>
+      <a href="#ai">المساعد الذكي</a>
+      <a href="#branches">الفروع</a>
+      <a href="#attendance">الحضور</a>
+      <a href="#modules">الوحدات</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">الأسئلة</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-soft btn-sm" href="#contact">دخول</a>
+      <a class="btn btn-primary btn-sm" href="#contact">ابدأ مجانًا</a>
+      <button class="burger" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">نظام إدارة لمراكز التدريب والأكاديميات</span>
+        <h1 style="margin-top:18px">كل فروعك ومجموعاتك وحضورك<br><span class="accent">في نظام واحد</span></h1>
+        <p class="lead">بي سمارت يجمع المتدربين والمدربين وأولياء الأمور في مكان واحد: حضور بالـ QR داخل الفرع، كل مدرب يدير مجموعته بنفسه، ولي الأمر يتابع ابنه من غير ما يتصل، وتذكيرات وعروض أسعار تتولد تلقائيًا.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">سجّل أكاديميتك الآن</a>
+          <a class="btn btn-soft" href="#contact">جرّب بدون تسجيل</a>
+          <a class="btn btn-outline" href="#modules">اطّلع على الوحدات</a>
+        </div>
+        <div class="hero-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>14 يوم تجربة كاملة · بدون بطاقة بنكية · إعداد أول فرع في أقل من ساعة</span>
+        </div>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip-t">دفع بإنستاباي</span>
+          <span class="chip-t">فوري وفودافون كاش</span>
+          <span class="chip-t">بطاقات بنكية</span>
+          <span class="chip-t">تقسيط لأولياء الأمور</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><b dir="ltr">40+</b><span>مركز تدريب وأكاديمية</span></div>
+          <div class="stat"><b dir="ltr">12,000+</b><span>متدرب مسجّل</span></div>
+          <div class="stat"><b>98%</b><span>دقة تسجيل الحضور</span></div>
+        </div>
+      </div>
+
+      <div class="device">
+        <div class="device-frame">
+          <div class="device-screen">
+            <div class="app">
+              <aside class="app-side">
+                <div class="logo"><i></i> بي سمارت</div>
+                <ul>
+                  <li class="on"><b></b>لوحة التحكم</li>
+                  <li><b></b>الحضور</li>
+                  <li><b></b>المجموعات</li>
+                  <li><b></b>المدربون</li>
+                  <li><b></b>المتدربون</li>
+                  <li><b></b>الفروع</li>
+                  <li><b></b>المالية</li>
+                </ul>
+              </aside>
+              <div class="app-main">
+                <div class="app-top">
+                  <strong>لوحة أكاديمية النيل</strong>
+                  <span class="chip">اليوم · الأحد ٥ ديسمبر</span>
+                </div>
+                <div class="kpis">
+                  <div class="kpi"><span>حضور اليوم</span><b>312 <i>+18</i></b></div>
+                  <div class="kpi"><span>غياب</span><b>24</b></div>
+                  <div class="kpi"><span>حصص جارية</span><b>9</b></div>
+                </div>
+                <div class="panel">
+                  <h5>الحضور آخر ٧ أيام <em>كل الفروع</em></h5>
+                  <div class="bars">
+                    <i style="height:52%"></i><i style="height:68%"></i><i style="height:44%"></i>
+                    <i style="height:80%"></i><i style="height:62%"></i><i style="height:91%"></i>
+                    <i style="height:74%"></i>
+                  </div>
+                </div>
+                <div class="tbl">
+                  <div class="tr th"><span>المتدرب</span><span>المجموعة</span><span>الفرع</span><span>الحالة</span></div>
+                  <div class="tr"><span><span class="avatar">أ</span> أحمد سامي</span><span>A2 إنجليزي</span><span>المعادي</span><span class="pill ok">حاضر</span></div>
+                  <div class="tr"><span><span class="avatar">م</span> مريم خالد</span><span>B1 محادثة</span><span>مدينة نصر</span><span class="pill ok">حاضر</span></div>
+                  <div class="tr"><span><span class="avatar">ي</span> يوسف عادل</span><span>ICDL</span><span>الدقي</span><span class="pill warn">متأخر</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc-qr">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 20h1"/></svg></span>
+          <span>تم تسجيل الحضور<small>أحمد سامي · A2 · ٩:٠٢ ص</small></span>
+        </div>
+        <div class="float-card fc-quote">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <span>عرض سعر Q-1042<small>إنجليزي عام · 12 حصة</small></span>
+        </div>
+        <div class="float-card fc-parent">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span>
+          <span>إشعار ولي الأمر<small>ابنك سجّل حضوره اليوم ✓</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sectors">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">مصمّم على طريقة عملك</span>
+      <h2>نظام يتشكّل على طبيعة مركزك</h2>
+      <p class="lead">حدّد نوع مركزك وعدد الفروع، والنظام يرتّب لك المجموعات والصلاحيات والتقارير على المقاس — من غير إعدادات معقّدة ولا أدوات إضافية.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="t1" role="tab"><span class="num">1</span> مراكز التدريب</button>
+      <button class="tab" data-tab="t2" role="tab"><span class="num">2</span> أكاديميات اللغات</button>
+      <button class="tab" data-tab="t3" role="tab"><span class="num">3</span> التدريب المؤسسي</button>
+    </div>
+
+    <div class="panel-body on" id="t1">
+      <div class="sector-grid">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.bsmart.eg/groups</span></div>
+          <div class="app">
+            <aside class="app-side">
+              <div class="logo"><i></i> بي سمارت</div>
+              <ul><li class="on"><b></b>المجموعات</li><li><b></b>الحضور</li><li><b></b>المدفوعات</li><li><b></b>الشهادات</li><li><b></b>التقارير</li></ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-top"><strong>مجموعات مركز النيل — دورة ديسمبر</strong><span class="chip">4 فروع</span></div>
+              <div class="kpis">
+                <div class="kpi"><span>مجموعات نشطة</span><b>28</b></div>
+                <div class="kpi"><span>متدربون</span><b>640</b></div>
+                <div class="kpi"><span>مدفوعات معلّقة</span><b>36</b></div>
+              </div>
+              <div class="tbl">
+                <div class="tr th"><span>المجموعة</span><span>المدرب</span><span>المقاعد</span><span>الحالة</span></div>
+                <div class="tr"><span>ICDL — صباحي</span><span>م. هالة</span><span>18/20</span><span class="pill ok">مكتملة</span></div>
+                <div class="tr"><span>محاسبة عملية</span><span>م. طارق</span><span>12/15</span><span class="pill info">جارية</span></div>
+                <div class="tr"><span>تصميم جرافيك</span><span>م. نور</span><span>9/12</span><span class="pill info">جارية</span></div>
+                <div class="tr"><span>دورة السبت</span><span>م. كريم</span><span>6/20</span><span class="pill warn">تجميع</span></div>
+              </div>
+              <div class="panel" style="margin-top:10px">
+                <h5>إيرادات الشهر <em>بالجنيه</em></h5>
+                <div class="bars"><i style="height:38%"></i><i style="height:56%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:64%"></i><i style="height:88%"></i><i style="height:79%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sector-card">
+            <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span> مراكز التدريب</h3>
+            <p>مركز بدورات قصيرة ومجموعات متتابعة؟ بي سمارت يمسك لك التسجيل والمقاعد والحضور والشهادة في مسار واحد، وكل مدرب يشوف مجموعته لوحده.</p>
+            <div class="chips">
+              <span class="chip-t">تسجيل بالدورة</span><span class="chip-t">مقاعد ومجموعات</span><span class="chip-t">شهادات</span><span class="chip-t">مدفوعات</span>
+            </div>
+            <div class="mini-apps"><span>محاسبة</span><span>HR</span><span>مخازن</span><span>موافقات</span></div>
+          </div>
+          <div class="strengths">
+            <h4>نقاط القوة</h4>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>حضور يُسجَّل بمسح الكود في الفرع، بدون كشوف ورقية.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>عرض سعر يطلع بالكورس والسعر والمواعيد في ثانية.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>متابعة الفروع كلها من شاشة واحدة.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" id="t2">
+      <div class="sector-grid">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.bsmart.eg/levels</span></div>
+          <div class="app">
+            <aside class="app-side">
+              <div class="logo"><i></i> بي سمارت</div>
+              <ul><li class="on"><b></b>المستويات</li><li><b></b>الحضور</li><li><b></b>المدربون</li><li><b></b>أولياء الأمور</li><li><b></b>التقارير</li></ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-top"><strong>أكاديمية اللسان — فروع القاهرة</strong><span class="chip">3 فروع</span></div>
+              <div class="kpis">
+                <div class="kpi"><span>مستويات مفتوحة</span><b>16</b></div>
+                <div class="kpi"><span>حضور اليوم</span><b>184</b></div>
+                <div class="kpi"><span>تذكيرات أُرسلت</span><b>96</b></div>
+              </div>
+              <div class="tbl">
+                <div class="tr th"><span>المستوى</span><span>المدرب</span><span>التقدّم</span><span>الحالة</span></div>
+                <div class="tr"><span>English A1</span><span>Mr. Sherif</span><span>8/12 حصة</span><span class="pill ok">منتظم</span></div>
+                <div class="tr"><span>English B2</span><span>Ms. Dina</span><span>5/12 حصة</span><span class="pill ok">منتظم</span></div>
+                <div class="tr"><span>Français A2</span><span>M. Adel</span><span>3/12 حصة</span><span class="pill warn">غياب متكرر</span></div>
+                <div class="tr"><span>IELTS Prep</span><span>Mr. Hany</span><span>10/16 حصة</span><span class="pill info">جارية</span></div>
+              </div>
+              <div class="panel" style="margin-top:10px">
+                <h5>متابعة ولي الأمر <em>آخر التحديثات</em></h5>
+                <div style="display:grid;gap:6px;font-size:10px;color:#475569">
+                  <div style="display:flex;justify-content:space-between"><span>مريم — A1</span><span class="pill ok">حاضرة</span></div>
+                  <div style="display:flex;justify-content:space-between"><span>عمر — B2</span><span class="pill ok">حاضر</span></div>
+                  <div style="display:flex;justify-content:space-between"><span>سلمى — A2</span><span class="pill warn">لم يمسح</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sector-card">
+            <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg></span> أكاديميات اللغات</h3>
+            <p>مستويات ومدربون ومواعيد ثابتة كل أسبوع؟ النظام يتابع تقدّم كل مستوى، ويبعت لولي الأمر إشعار الحضور والتذكير قبل الحصة، وإنت شايف كل الفروع في تقرير واحد.</p>
+            <div class="chips">
+              <span class="chip-t">مستويات</span><span class="chip-t">تذكيرات أسبوعية</span><span class="chip-t">بوابة ولي الأمر</span><span class="chip-t">تقييمات</span>
+            </div>
+            <div class="mini-apps"><span>محاسبة</span><span>مواعيد</span><span>شهادات</span><span>رسائل</span></div>
+          </div>
+          <div class="strengths">
+            <h4>نقاط القوة</h4>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>ولي الأمر يشوف حضور ابنه من غير مكالمة واحدة.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>تذكير تلقائي قبل الحصة على الإيميل والواتساب.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>كل مدرب مسؤول عن مستوى ومتابع لحضوره أول بأول.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" id="t3">
+      <div class="sector-grid">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.bsmart.eg/companies</span></div>
+          <div class="app">
+            <aside class="app-side">
+              <div class="logo"><i></i> بي سمارت</div>
+              <ul><li class="on"><b></b>الشركات</li><li><b></b>البرامج</li><li><b></b>الحضور</li><li><b></b>الفواتير</li><li><b></b>التقارير</li></ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-top"><strong>تدريب الشركات — الربع الرابع</strong><span class="chip">6 عملاء</span></div>
+              <div class="kpis">
+                <div class="kpi"><span>برامج قائمة</span><b>11</b></div>
+                <div class="kpi"><span>متدربون</span><b>236</b></div>
+                <div class="kpi"><span>فواتير مستحقة</span><b>4</b></div>
+              </div>
+              <div class="tbl">
+                <div class="tr th"><span>العميل</span><span>البرنامج</span><span>الحضور</span><span>الفاتورة</span></div>
+                <div class="tr"><span>شركة دلتا</span><span>Excel متقدم</span><span>24/25</span><span class="pill ok">مدفوعة</span></div>
+                <div class="tr"><span>بنك النخبة</span><span>خدمة العملاء</span><span>18/20</span><span class="pill info">مُصدرة</span></div>
+                <div class="tr"><span>مصنع الشرق</span><span>سلامة المهنة</span><span>31/35</span><span class="pill warn">مستحقة</span></div>
+              </div>
+              <div class="panel" style="margin-top:10px">
+                <h5>تقرير الحضور للعميل <em>جاهز للتصدير</em></h5>
+                <div class="bars"><i style="height:60%"></i><i style="height:74%"></i><i style="height:52%"></i><i style="height:86%"></i><i style="height:70%"></i><i style="height:92%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="sector-card">
+            <h3><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span> التدريب المؤسسي</h3>
+            <p>بتدرّب شركات؟ كل عميل له برنامجه ومتدربوه وفواتيره، وتقرير حضور يطلع بالاسم والتاريخ جاهز يتبعت للـ HR من غير ما حد يجمّعه في Excel.</p>
+            <div class="chips">
+              <span class="chip-t">عقود وفواتير</span><span class="chip-t">تقرير HR</span><span class="chip-t">مجموعات متعددة</span><span class="chip-t">اعتمادات</span>
+            </div>
+            <div class="mini-apps"><span>فواتير</span><span>موافقات</span><span>تقارير</span><span>عقود</span></div>
+          </div>
+          <div class="strengths">
+            <h4>نقاط القوة</h4>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>تقرير حضور مفصّل لكل عميل بضغطة واحدة.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>فاتورة تُصدر من نفس البرنامج، بدون نظام محاسبة تاني.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>موافقات على الصرف والمواد قبل ما تتحرك.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ai" id="ai">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">المساعد الذكي</span>
+      <h2>أكاديميتك بقت بتفكر معاك</h2>
+      <p class="lead">مش مجرد شاشات تسجّل فيها. بي سمارت يقرأ حضورك ومدفوعاتك ومجموعاتك، ويقولك إيه اللي محتاج تصرّف عليه النهاردة — بلغتك وبالاسم.</p>
+    </div>
+
+    <div class="ai-grid">
+      <div class="ai-cards">
+        <div class="ai-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l4 3-4 3z"/></svg></span>
+          <div><h4>اطلب وهو ينفّذ</h4><p>اكتب «سجّل غياب مجموعة A2» أو «اعمل شهادة دورة ICDL» — المساعد ينفّذ الخطوة بدل ما تدوّر عليها في القوائم.</p></div>
+        </div>
+        <div class="ai-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 5"/><path d="M3 21h18"/></svg></span>
+          <div><h4>تحليل يغطس في الأرقام</h4><p>يسأل عن نسبة الحضور في كل فرع، والمجموعات اللي قربت تخلص، والمتدربين اللي عليهم متأخرات — ويطلّع الفرق قبل ما يكبر.</p></div>
+        </div>
+        <div class="ai-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.8-4 4 1 5.6L12 16l-5 2.6 1-5.6-4-4 5.6-.8z"/></svg></span>
+          <div><h4>اقتراحات مش أرقام بس</h4><p>«الغياب في مجموعة السبت زاد 30%» — ومعاه اقتراح: تذكير لولي الأمر، أو نقل متدرب لمجموعة تانية.</p></div>
+        </div>
+        <div class="ai-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+          <div><h4>تقرير بلغتك</h4><p>اطلب تقرير الفرع أو العميل بالعربي، جاهز للطباعة أو للإرسال — بدون ما تفتح Excel وتجمّع بنفسك.</p></div>
+        </div>
+        <div class="ai-card">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div><h4>بياناتك في أمان</h4><p>كل مدرب يشوف مجموعته فقط، وكل فرع يشوف بياناته، وإنت اللي شايف الصورة الكاملة — بصلاحيات واضحة.</p></div>
+        </div>
+      </div>
+
+      <div class="laptop">
+        <div class="laptop-screen">
+          <div class="app" style="border-radius:8px;overflow:hidden">
+            <aside class="app-side">
+              <div class="logo"><i></i> B SMART AI</div>
+              <ul><li class="on"><b></b>اسأل النظام</li><li><b></b>تقارير</li><li><b></b>حضور</li><li><b></b>مدفوعات</li><li><b></b>مجموعات</li></ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-top"><strong>مساعد بي سمارت</strong><span class="chip">اليوم</span></div>
+              <div class="kpis">
+                <div class="kpi"><span>حضور الأسبوع</span><b>91% <i>+4</i></b></div>
+                <div class="kpi"><span>غياب متكرر</span><b>7</b></div>
+                <div class="kpi"><span>متأخرات</span><b>18,400</b></div>
+              </div>
+              <div class="panel">
+                <h5>سؤال وجواب <em>عربي</em></h5>
+                <div style="display:grid;gap:6px;font-size:10px;color:#475569">
+                  <div style="background:#f1f3fa;border-radius:8px;padding:7px 9px">إيه أكتر مجموعة فيها غياب الشهر ده؟</div>
+                  <div style="background:#eef7f2;border-radius:8px;padding:7px 9px;color:#0b7d5c">مجموعة السبت (فرع الدقي) — غياب 32% في 3 حصص. تحب أبعت تذكير لأولياء الأمور؟</div>
+                  <div style="background:#f1f3fa;border-radius:8px;padding:7px 9px">اعمل تقرير حضور فرع المعادي لشهر نوفمبر.</div>
+                </div>
+              </div>
+              <div class="panel" style="margin-top:10px">
+                <h5>الحضور لكل فرع</h5>
+                <div class="bars"><i style="height:74%"></i><i style="height:88%"></i><i style="height:56%"></i><i style="height:81%"></i><i style="height:66%"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+
+    <div class="integrations">
+      <div>
+        <span class="badge-soft">متاح مع النظام</span>
+        <h3>بتستخدم ChatGPT أو Claude؟ اربطه بأكاديميتك</h3>
+        <p>من خلال MCP، تقدر تسأل أي مساعد بتستخدمه عن حضور مجموعاتك ومدفوعاتك، أو تطلب منه تقرير — والنظام يرجّع البيانات من غير ما تخرج من مكانك.</p>
+      </div>
+      <div class="ai-logos"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Copilot</span><span>Cursor</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="branches">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">إدارة الفروع</span>
+      <h2>كل فرع لوحده، وكلهم في شاشة واحدة</h2>
+      <p class="lead">مهما كان عدد فروعك، شوف حضور كل فرع ومجموعاته ومدربيه في نفس اللحظة، واعرف مين محتاج تدخّل قبل ما الدورة تخلص.</p>
+    </div>
+    <div class="branch-grid">
+      <div class="card card-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="font-size:18px">أداء الفروع اليوم</h3>
+          <span class="chip-t">مقارنة تلقائية</span>
+        </div>
+        <div class="branch-row head"><span>الفرع</span><span>متدربون</span><span>حضور</span><span class="hide-s">غياب</span><span>النسبة</span></div>
+        <div class="branch-row">
+          <span class="branch-name"><i style="background:#4a5389"></i>المعادي</span><span>248</span><span>231</span><span class="hide-s">17</span>
+          <span><span class="bar-mini"><span style="width:93%"></span></span></span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-name"><i style="background:#10b981"></i>مدينة نصر</span><span>196</span><span>176</span><span class="hide-s">20</span>
+          <span><span class="bar-mini"><span style="width:90%;background:#10b981"></span></span></span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-name"><i style="background:#e0a63a"></i>الدقي</span><span>142</span><span>108</span><span class="hide-s">34</span>
+          <span><span class="bar-mini"><span style="width:76%;background:#e0a63a"></span></span></span>
+        </div>
+        <div class="branch-row">
+          <span class="branch-name"><i style="background:#7c86b8"></i>الشيخ زايد</span><span>88</span><span>81</span><span class="hide-s">7</span>
+          <span><span class="bar-mini"><span style="width:92%;background:#7c86b8"></span></span></span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #f1f3f8;font-size:13px;color:var(--muted)">
+          <span>إجمالي المتدربين: <b style="color:var(--ink)">674</b></span>
+          <span>·</span>
+          <span>حضور: <b style="color:var(--ink)">596</b></span>
+          <span>·</span>
+          <span>نسبة عامة: <b style="color:var(--green)">88%</b></span>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <h3 style="font-size:18px">حصص اليوم</h3>
+          <span class="chip-t">الأحد ٥ ديسمبر</span>
+        </div>
+        <div class="day">
+          <div class="day-row"><span>٩:٠٠</span><div class="slot hl"><b>A2 إنجليزي</b><span>م. دينا · المعادي</span></div></div>
+          <div class="day-row"><span>١٠:٣٠</span><div class="slot"><b>ICDL صباحي</b><span>م. هالة · مدينة نصر</span></div></div>
+          <div class="day-row"><span>١٢:٠٠</span><div class="slot"><b>محاسبة عملية</b><span>م. طارق · الدقي</span></div></div>
+          <div class="day-row"><span>٢:٠٠</span><div class="slot"><b>English B2</b><span>Ms. Dina · المعادي</span></div></div>
+          <div class="day-row"><span>٤:٣٠</span><div class="slot hl"><b>تصميم جرافيك</b><span>م. نور · الشيخ زايد</span></div></div>
+        </div>
+        <div style="margin-top:18px;background:#f4f6fb;border-radius:12px;padding:14px;font-size:13px;line-height:24px;color:#475569">
+          المساعد نبّهك: <b style="color:var(--ink)">فرع الدقي</b> نسبة غيابه أقل من باقي الفروع بـ 12% — تحب يتبعت تذكير لأولياء أمور مجموعة السبت؟
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="attendance">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">مسار الحضور</span>
+      <h2>من مسح الكود… لإشعار ولي الأمر</h2>
+      <p class="lead">أربع خطوات تلقائية بتحصل في ثواني، وبتوفّر على السكرتارية الكشف الورقي وعلى المدرب مكالمات آخر اليوم.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h4>المتدرب يمسح الـ QR</h4>
+        <p>كود ثابت عند باب الفرع أو كود لكل حصة. المتدرب يفتح التطبيق ويمسح، والنظام يعرف المجموعة والفرع من الكود.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h4>الحضور يتسجل لوحده</h4>
+        <p>الحضور يتحسب في لحظته، والغياب يتسجل تلقائيًا بعد دقايق من بدء الحصة. المحاضرات الأونلاين بتتسجل بالدقيقة.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h4>ولي الأمر يوصله إشعار</h4>
+        <p>رسالة على الواتساب أو الإيميل: ابنك حضر الساعة كذا، أو غاب، من غير ما حد يتصل بحد.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h4>تقرير الحصة جاهز</h4>
+        <p>المدرب يشوف مجموعته، والإدارة تشوف الفرع كله، والعميل المؤسسي ياخد تقريره — كله من نفس التسجيل.</p>
+      </div>
+    </div>
+    <div class="center" style="margin-top:36px">
+      <a class="btn btn-primary" href="#contact">جرّب مسار الحضور على مركزك</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modules" style="background:#f3f5fa">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">وحدات النظام</span>
+      <h2>كل اللي بيدير المركز… في نظام واحد</h2>
+      <p class="lead">بدل ما تدفع لخمس برامج وتنقل بينهم، بي سمارت فيه الحضور والمجموعات والمالية والمخازن والموارد البشرية — بنفس اللغة ونفس الصلاحيات.</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+        <h4>المالية</h4>
+        <p>مدفوعات المتدربين بإنستاباي وفوري وفودافون كاش أو بالبطاقة، تقسيط لأولياء الأمور، ومتأخرات وإيصالات من نفس النظام.</p>
+      </div>
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        <h4>المبيعات وعروض الأسعار</h4>
+        <p>عرض السعر يطلع بالكورس وسعره ومواعيد الدفعة، ويتحوّل لفاتورة وحجز مقعد بضغطة.</p>
+      </div>
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>
+        <h4>المخازن والمواد</h4>
+        <p>كتب ومناهج ومستلزمات كل فرع، وحركة الصرف على المجموعات والمدربين.</p>
+      </div>
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M18 21a5.5 5.5 0 0 0-3-4.9"/></svg></span>
+        <h4>الموارد البشرية</h4>
+        <p>عقود المدربين، حصصهم وأجورهم، وحضور فريق الفرع في مكان واحد.</p>
+      </div>
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+        <h4>المواعيد والاجتماعات</h4>
+        <p>جدول الحصص لكل مجموعة ومدرب، واجتماعات الفروع، من غير تعارض في القاعات.</p>
+      </div>
+      <div class="mod">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <h4>الموافقات</h4>
+        <p>طلب صرف، خصم على دورة، أو إجازة مدرب — يوصل لصاحب الصلاحية ويتسجل بالقرار.</p>
+      </div>
+
+      <div class="mod big">
+        <div>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h4>لوحة واحدة لكل المركز</h4>
+          <p style="font-size:14.5px;line-height:27px;color:var(--muted)">الحضور والإيراد والمتأخرات والمجموعات اللي قربت تخلص — كلها في لوحة تفتحها الصبح وتعرف منها إيه اللي محتاج قرار النهاردة.</p>
+          <div class="chips">
+            <span class="chip-t">تقرير يومي</span><span class="chip-t">تنبيهات</span><span class="chip-t">تصدير Excel</span><span class="chip-t">صلاحيات لكل دور</span>
+          </div>
+        </div>
+        <div class="browser" style="box-shadow:none">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">app.bsmart.eg/dashboard</span></div>
+          <div class="app-main" style="padding:12px">
+            <div class="kpis">
+              <div class="kpi"><span>إيراد الشهر</span><b>184,200</b></div>
+              <div class="kpi"><span>حضور</span><b>91% <i>+3</i></b></div>
+              <div class="kpi"><span>متأخرات</span><b>18,400</b></div>
+            </div>
+            <div class="panel">
+              <h5>الإيراد والحضور <em>آخر 6 أسابيع</em></h5>
+              <div class="bars"><i style="height:46%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:69%"></i><i style="height:94%"></i></div>
+            </div>
+            <div class="tbl">
+              <div class="tr th"><span>الفرع</span><span>مجموعات</span><span>حضور</span><span>الحالة</span></div>
+              <div class="tr"><span>المعادي</span><span>12</span><span>93%</span><span class="pill ok">ممتاز</span></div>
+              <div class="tr"><span>مدينة نصر</span><span>9</span><span>90%</span><span class="pill ok">ممتاز</span></div>
+              <div class="tr"><span>الدقي</span><span>7</span><span>76%</span><span class="pill warn">متابعة</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mobile-sec" id="app">
+  <div class="wrap">
+    <div class="mobile-grid">
+      <div>
+        <span class="eyebrow">تطبيق الموبايل</span>
+        <h2 style="margin-top:16px">المدرب في القاعة، وولي الأمر في البيت</h2>
+        <p class="lead" style="margin-top:14px">نفس النظام في جيب المدرب وولي الأمر: تسجيل حضور بمسح، متابعة لحظية، وتذكير قبل الحصة.</p>
+        <div class="mtabs" style="margin-top:26px">
+          <button class="mtab on" data-mtab="m1">للمدرب</button>
+          <button class="mtab" data-mtab="m2">ولي الأمر</button>
+        </div>
+        <div id="m1" class="mpanel">
+          <div class="glass"><h4>حضور بمسح واحد</h4><p>المدرب يفتح الحصة، والمتدربين يمسحوا الكود — الكشف يتكمل لوحده.</p></div>
+          <div class="glass"><h4>مجموعتي في إيدي</h4><p>قائمة المتدربين، حضورهم السابق، وملاحظات الحصة — كله من الموبايل.</p></div>
+          <div class="glass"><h4>تنبيه بالغياب</h4><p>أول ما الحصة تبدأ، المدرب يشوف مين لسه ما سجلش، ويبعت تذكير بضغطة.</p></div>
+        </div>
+        <div id="m2" class="mpanel" style="display:none">
+          <div class="glass"><h4>حضور ابنك لحظة بلحظة</h4><p>إشعار فور تسجيل الحضور أو الغياب، من غير ما تتصل بالمركز.</p></div>
+          <div class="glass"><h4>تقدّمه في المستوى</h4><p>عدد الحصص اللي حضرها، المتبقي، وملاحظات المدرب.</p></div>
+          <div class="glass"><h4>المواعيد والمدفوعات</h4><p>موعد الحصة الجاية، والمتبقي على الاشتراك، وإيصال الدفع.</p></div>
+        </div>
+      </div>
+      <div class="phones">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-top"><span>مجموعة A2 — إنجليزي</span><b>حضور الحصة</b></div>
+            <div class="p-body">
+              <div class="p-big"><b>18</b><span>من 20 متدرب سجّلوا</span></div>
+              <div class="p-card"><span>أحمد سامي</span><span class="pill ok">حاضر</span></div>
+              <div class="p-card"><span>مريم خالد</span><span class="pill ok">حاضرة</span></div>
+              <div class="p-card"><span>يوسف عادل</span><span class="pill warn">متأخر</span></div>
+              <div class="p-card"><span>سلمى حسن</span><span class="pill ok">حاضرة</span></div>
+              <div class="p-card" style="background:#eef1fb;border-color:#dbe0f2"><b>مسح كود الحضور</b><span>QR</span></div>
+            </div>
+            <div class="p-tab"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="phone offset">
+          <div class="phone-screen">
+            <div class="p-top" style="background:#444f7a"><span>متابعة ابني</span><b>مريم — A2</b></div>
+            <div class="p-body">
+              <div class="p-big"><b>8/12</b><span>حصص حضرتها</span></div>
+              <div class="p-card"><span>الحصة القادمة</span><b>الأحد ٩:٠٠ ص</b></div>
+              <div class="p-card"><span>الحضور</span><span class="pill ok">منتظم</span></div>
+              <div class="p-card"><span>المتبقي على الاشتراك</span><b>1,200</b></div>
+              <div class="p-card" style="background:#eef7f2;border-color:#d6efe5"><b>تم تسجيل الحضور اليوم</b><span>✓</span></div>
+            </div>
+            <div class="p-tab"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing" style="background:#f3f5fa">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">الأسعار</span>
+      <h2>سعر بالجنيه، على قد مركزك</h2>
+      <p class="lead">ادفع على عدد المستخدمين اللي عندك فعلاً، وزوّد لما المركز يكبر. مفيش دولار، مفيش رسوم تحويل، ومفيش مفاجآت آخر الشهر.</p>
+      <p class="lead" style="margin-top:10px;font-weight:800;color:var(--indigo)">نفس النظام يكلف عند غيرنا بالدولار أضعاف الرقم ده.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price">
+        <h4>حتى 100 مستخدم</h4>
+        <div class="amt"><span dir="ltr">1,000</span><small>جنيه/شهر</small></div>
+        <div class="per">يعني 10 جنيه للمستخدم في الشهر</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>فروع غير محدودة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>حضور بالـ QR وبوابة ولي الأمر</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>تذكيرات واتساب وإيميل</span></li>
+        </ul>
+        <a class="btn btn-soft" href="#contact">ابدأ التجربة</a>
+      </div>
+      <div class="price">
+        <h4>حتى 200 مستخدم</h4>
+        <div class="amt"><span dir="ltr">1,800</span><small>جنيه/شهر</small></div>
+        <div class="per">يعني 9 جنيه للمستخدم في الشهر</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>كل اللي في الباقة السابقة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>عروض أسعار وفواتير</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>تقارير الفروع ومقارنتها</span></li>
+        </ul>
+        <a class="btn btn-soft" href="#contact">ابدأ التجربة</a>
+      </div>
+      <div class="price pop">
+        <span class="tag">الأكثر اختيارًا</span>
+        <h4>حتى 400 مستخدم</h4>
+        <div class="amt"><span dir="ltr">3,200</span><small>جنيه/شهر</small></div>
+        <div class="per">يعني 8 جنيه للمستخدم في الشهر</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>كل اللي في الباقات السابقة</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>المالية والمخازن والموارد البشرية</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>المساعد الذكي وتقارير الإدارة</span></li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">ابدأ التجربة</a>
+      </div>
+      <div class="price">
+        <h4>أكثر من 400 مستخدم</h4>
+        <div class="amt"><span>سعر مخصص</span><small>بالاتفاق</small></div>
+        <div class="per">بيحدده عدد المستخدمين والفروع مع بعض</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>كل الوحدات بدون استثناء</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>صلاحيات متقدمة لكل فرع</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>دعم مخصص وإعداد على حسابنا</span></li>
+        </ul>
+        <a class="btn btn-soft" href="#contact">كلّمنا</a>
+      </div>
+    </div>
+
+    <div class="price-note">
+      <div>
+        <b>ادفع سنوي وخد شهرين مجانًا</b>
+        <span>الدفع السنوي = 10 شهور بس بدل 12. يعني باقة الـ 100 مستخدم تبقى 10,000 جنيه في السنة، وباقة الـ 400 تبقى 32,000.</span>
+      </div>
+      <a class="btn btn-outline btn-sm" href="#contact">احسب باقتك</a>
+    </div>
+
+    <div class="pay-strip">
+      <div>
+        <span class="eyebrow" style="background:#e7f8f1;color:#0b7d5c">الدفع</span>
+        <h3 style="margin-top:12px;font-size:20px">ادفع بالطريقة اللي تريحك… والولي يدفع من موبايله</h3>
+        <p style="margin-top:8px;font-size:14px;line-height:27px;color:var(--muted)">تحصيل المصروفات من أولياء الأمور بيتم من نفس النظام: لينك دفع يوصله على الواتساب، يدفع بالطريقة اللي يعرفها، والإيصال يتسجل على حساب المتدرب لوحده.</p>
+      </div>
+      <div class="pay-tiles">
+        <span class="pay-tile"><i>IP</i> إنستاباي</span>
+        <span class="pay-tile"><i>ف</i> فوري</span>
+        <span class="pay-tile"><i>V</i> فودافون كاش</span>
+        <span class="pay-tile"><i>CARD</i> بطاقات بنكية</span>
+        <span class="pay-tile"><i>3×</i> تقسيط لأولياء الأمور</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="background:#f3f5fa">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">أسئلة متكررة</span>
+      <h2>أسئلة بتتكرر من أصحاب المراكز</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>المتدربين اللي مش عندهم موبايل بيسجلوا حضورهم إزاي؟</summary>
+        <p>الكود بيتقرأ من أي موبايل، ولو المتدرب مش معاه موبايل السكرتارية تسجّل الحضور من شاشة الفرع في ثانيتين، ولو في مجموعة كبيرة ممكن نطبع كارت بكود لكل متدرب.</p>
+      </details>
+      <details>
+        <summary>ينفع أستخدمه على أكتر من فرع؟</summary>
+        <p>أيوه. كل فرع له مجموعاته ومدربيه وقاعاته، وكل فرع يشوف بياناته فقط، وإنت بتشوف الفروع كلها من لوحة واحدة وتقارن بينهم.</p>
+      </details>
+      <details>
+        <summary>المدرب بيشوف إيه بالظبط؟</summary>
+        <p>مجموعاته هو بس: قائمة المتدربين، تسجيل الحضور، ملاحظات الحصة، وجدول حصصه. مفيش بيانات مالية ولا بيانات فروع تانية.</p>
+      </details>
+      <details>
+        <summary>ولي الأمر محتاج ينزّل تطبيق؟</summary>
+        <p>مش شرط. الإشعارات بتوصله على الواتساب أو الإيميل، ولو حب يتابع التفاصيل بيدخل من رابط على الموبايل من غير ما ينزّل حاجة.</p>
+      </details>
+      <details>
+        <summary>فيه تجربة قبل ما أدفع؟</summary>
+        <p>14 يوم تجربة كاملة بكل الوحدات، بدون بطاقة بنكية. بنساعدك في إعداد الفرع الأول والمجموعات، ولو مش مناسب البيانات بتتصدّر في ملف.</p>
+      </details>
+      <details>
+        <summary>بياناتي بتتخزن فين؟</summary>
+        <p>البيانات على سيرفرات سحابية، وكل حساب معزول لوحده. الصلاحيات بتتحدد بالدور: إدارة، فرع، مدرب، سكرتارية، ولي أمر.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">ابدأ النهاردة</span>
+      <h2>جاهز تشوف بي سمارت على مركزك؟</h2>
+      <p class="lead">سيب بياناتك وفريقنا يجهّز لك حساب تجريبي بفرعك ومجموعاتك، وتشوف الحضور وهو بيتسجل قدامك.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="form-card" onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='تم استلام طلبك — هنكلمك على نفس الرقم في مواعيد العمل.';this.reset();">
+        <div class="field">
+          <label for="n">الاسم</label>
+          <input id="n" name="name" placeholder="اسمك الكامل" required>
+        </div>
+        <div class="field">
+          <label for="p">رقم الموبايل / واتساب</label>
+          <input id="p" name="phone" inputmode="tel" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="a">اسم الأكاديمية أو المركز</label>
+          <input id="a" name="academy" placeholder="مثال: أكاديمية النيل للتدريب">
+        </div>
+        <div class="field">
+          <label for="b">عدد الفروع</label>
+          <select id="b" name="branches">
+            <option>فرع واحد</option>
+            <option>من 2 إلى 3 فروع</option>
+            <option>من 4 إلى 10 فروع</option>
+            <option>أكثر من 10 فروع</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="m">إيه أهم حاجة محتاجها؟</label>
+          <textarea id="m" name="message" placeholder="مثال: عايز أظبط حضور 3 فروع وأوقف الكشوف الورقية"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">اطلب عرض تجريبي</button>
+        <p class="form-note">14 يوم تجربة · بدون بطاقة بنكية · بياناتك مش بتتشارك مع أي حد.</p>
+      </form>
+      <div class="contact-side">
+        <div class="contact-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.7A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></span>
+          <div><b>واتساب</b><span>ابعت لنا اسم المركز وعدد الفروع وهنرد في نفس اليوم.</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><b>الإيميل</b><span>للاستفسارات والعروض المؤسسية والشراكات.</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>مواعيد العمل</b><span>من الأحد للخميس، 10 ص إلى 6 م.</span></div>
+        </div>
+        <div class="contact-item" style="background:#f4f6fb">
+          <span class="ic" style="background:#fff"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <div><b>إعداد مجاني</b><span>فريقنا يجهّز لك الفروع والمجموعات والمدربين على حسابك التجريبي.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec articles" id="articles" style="padding-top:0">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px;flex-wrap:wrap">
+      <div>
+        <span class="eyebrow">من المدونة</span>
+        <h2 style="margin-top:14px">أفكار تساعدك تدير مركزك أحسن</h2>
+      </div>
+      <div class="art-nav">
+        <button id="artPrev" aria-label="السابق">→</button>
+        <button id="artNext" aria-label="التالي">←</button>
+      </div>
+    </div>
+    <div class="art-track" id="artTrack">
+      <article class="art">
+        <div class="art-img"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg></div>
+        <div class="art-body">
+          <span class="tag">الحضور</span>
+          <h4>إزاي تقيس حضور مجموعاتك من غير كشوف ورقية</h4>
+          <p>ثلاثة مؤشرات تكفي تعرف منها إن المجموعة ماشية صح، وإمتى تحتاج تتدخل قبل نهاية الدورة.</p>
+          <a href="#contact">اقرأ المقال</a>
+        </div>
+      </article>
+      <article class="art">
+        <div class="art-img"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg></div>
+        <div class="art-body">
+          <span class="tag">التقارير</span>
+          <h4>خمس تقارير لازم تشوفها كل أسبوع في مركزك</h4>
+          <p>من نسبة الحضور لكل فرع، للمتأخرات والمقاعد الفاضية — قائمة قصيرة تمنع مفاجآت آخر الشهر.</p>
+          <a href="#contact">اقرأ المقال</a>
+        </div>
+      </article>
+      <article class="art">
+        <div class="art-img"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+        <div class="art-body">
+          <span class="tag">المدربون</span>
+          <h4>صلاحيات المدرب: إيه اللي يشوفه وإيه اللي يخفى عنه</h4>
+          <p>تقسيم بسيط للصلاحيات بيحمي بيانات المتدربين، ويخلّي المدرب مسؤول عن مجموعته فعلًا.</p>
+          <a href="#contact">اقرأ المقال</a>
+        </div>
+      </article>
+      <article class="art">
+        <div class="art-img"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h12M3 17h8"/><circle cx="19" cy="16" r="3"/></svg></div>
+        <div class="art-body">
+          <span class="tag">التسجيل</span>
+          <h4>تجهيز أكاديمية اللغة لموسم التسجيل</h4>
+          <p>قبل ما الموسم يبدأ: راجع المستويات، وزّع المدربين، وجهّز عروض الأسعار والمواعيد في النظام.</p>
+          <a href="#contact">اقرأ المقال</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="font-size:22px">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l4.5 4.5L20 6.5"/></svg></span>
+          <span>بي سمارت<small style="color:#8892ad">B SMART · ACADEMY OS</small></span>
+        </div>
+        <p>نظام إدارة لمراكز التدريب والأكاديميات: حضور بالـ QR، مجموعات ومدربون، متابعة أولياء الأمور، وعروض أسعار تتولد تلقائيًا.</p>
+      </div>
+      <div>
+        <h5>النظام</h5>
+        <ul>
+          <li><a href="#attendance">الحضور بالـ QR</a></li>
+          <li><a href="#branches">إدارة الفروع</a></li>
+          <li><a href="#modules">الوحدات</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#ai">المساعد الذكي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>القطاعات</h5>
+        <ul>
+          <li><a href="#sectors">مراكز التدريب</a></li>
+          <li><a href="#sectors">أكاديميات اللغات</a></li>
+          <li><a href="#sectors">التدريب المؤسسي</a></li>
+          <li><a href="#app">تطبيق الموبايل</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>الشركة</h5>
+        <ul>
+          <li><a href="#contact">تواصل معنا</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="#articles">المدونة</a></li>
+          <li><a href="#contact">طلب عرض تجريبي</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>كل الحقوق محفوظة · بي سمارت 2026</span>
+      <span>صُنع في مصر لمراكز التدريب والأكاديميات.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('on');});
+    document.querySelectorAll('.panel-body').forEach(function(p){p.classList.remove('on');});
+    btn.classList.add('on');
+    var el = document.getElementById(btn.dataset.tab);
+    if(el){ el.classList.add('on'); }
+  });
+});
+document.querySelectorAll('.mtab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.mtab').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    var a = document.getElementById('m1'), b = document.getElementById('m2');
+    if(!a || !b) return;
+    if(btn.dataset.mtab === 'm1'){ a.style.display='block'; b.style.display='none'; }
+    else { a.style.display='none'; b.style.display='block'; }
+  });
+});
+(function(){
+  var t = document.getElementById('artTrack');
+  var prev = document.getElementById('artPrev'), next = document.getElementById('artNext');
+  if(!t) return;
+  var step = 320;
+  if(prev) prev.addEventListener('click', function(){ t.scrollBy({left: step, behavior:'smooth'}); });
+  if(next) next.addEventListener('click', function(){ t.scrollBy({left: -step, behavior:'smooth'}); });
+})();
+document.querySelector('.burger').addEventListener('click', function(){
+  var nav = document.querySelector('.nav');
+  var open = nav.style.display === 'flex';
+  nav.style.display = open ? 'none' : 'flex';
+  if(!open){
+    nav.style.position='absolute'; nav.style.top='74px'; nav.style.right='0'; nav.style.left='0';
+    nav.style.background='#fff'; nav.style.flexDirection='column'; nav.style.padding='18px 24px';
+    nav.style.borderBottom='1px solid #e2e8f0'; nav.style.gap='16px'; nav.style.margin='0';
+  }
+});
+</script>
+</body>
+  </html>
